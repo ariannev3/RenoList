@@ -5,6 +5,7 @@
 
    Colour roles
    - room colour = which room something belongs to, nothing else
+     (mist blue and linen in four strengths, plus white to black)
    - status      = neutral label + small dot (never looks like a room)
    - ink         = the one main action
    Type: Archivo. Large and light for titles and figures, 500 for
@@ -20,14 +21,19 @@
   --press:rgba(17,18,19,.055); --weekend:rgba(17,18,19,.028); --alert:#A93420; --alert-bg:#FBE9E5;
   --scrim:rgba(17,18,19,.46); --float:0 12px 32px -12px rgba(17,18,19,.28);
 
-  --pink-dot:#DE7F9F;   --pink-chip:#F7DFE7;   --pink-paint:#EFAAC0;   --pink-ink:#5A1C35;
-  --olive-dot:#8B9A4E;  --olive-chip:#E4E9CF;  --olive-paint:#B9C585;  --olive-ink:#343D15;
-  --blue-dot:#6F9BD8;   --blue-chip:#DCE8F7;   --blue-paint:#A6C4EC;   --blue-ink:#1A3660;
-  --yellow-dot:#DDAE22; --yellow-chip:#F9EDC2; --yellow-paint:#F0CE62; --yellow-ink:#523D08;
-  --teal-dot:#3FA79B;   --teal-chip:#D3EDE9;   --teal-paint:#86CDC3;   --teal-ink:#0C4640;
-  --orange-dot:#E08A4C; --orange-chip:#FBE3D2; --orange-paint:#F2B086; --orange-ink:#5C2A0A;
-  --lilac-dot:#A488D6;  --lilac-chip:#E9E1F6;  --lilac-paint:#C7B3EA;  --lilac-ink:#3A2263;
-  --brown-dot:#A98567;  --brown-chip:#EBE0D6;  --brown-paint:#CFB49C;  --brown-ink:#45301E;
+  --mist-mid-paint:#7E9CB5; --mist-mid-ink:#11293B; --mist-mid-bar:#2E4B62; --mist-mid-solid:#2E4B62;
+  --linen-light-paint:#F2EEE6; --linen-light-ink:#302D28; --linen-light-bar:#655D4C; --linen-light-solid:#655D4C;
+  --mist-deep-paint:#2E4B62; --mist-deep-ink:#E6F0F8; --mist-deep-bar:#B2C7D9; --mist-deep-solid:#2E4B62;
+  --mist-paint:#B2C7D9; --mist-ink:#20303C; --mist-bar:#2E4B62; --mist-solid:#2E4B62;
+  --linen-paint:#DDD7C9; --linen-ink:#322D24; --linen-bar:#655D4C; --linen-solid:#655D4C;
+  --linen-mid-paint:#B4AA96; --linen-mid-ink:#342D1E; --linen-mid-bar:#655D4C; --linen-mid-solid:#655D4C;
+  --grey-paint:#C6C8CC; --grey-ink:#2C2E31; --grey-bar:#5A5D63; --grey-solid:#5A5D63;
+  --white-paint:#FFFFFF; --white-ink:#2E2E2E; --white-bar:#666970; --white-solid:#5A5D63;
+  --black-paint:#1B1C1E; --black-ink:#EEEEEF; --black-bar:#C6C8CC; --black-solid:#1B1C1E;
+  --mist-light-paint:#DBE6F0; --mist-light-ink:#272F36; --mist-light-bar:#2E4B62; --mist-light-solid:#2E4B62;
+  --slate-paint:#666970; --slate-ink:#FAFAFB; --slate-bar:#D6D8DB; --slate-solid:#5A5D63;
+  --linen-deep-paint:#655D4C; --linen-deep-ink:#F1EEE8; --linen-deep-bar:#DDD7C9; --linen-deep-solid:#655D4C;
+  --on-solid:#FFFFFF;
 
   --r-board:12px; --r-item:8px;
   --ease:cubic-bezier(.22,.8,.2,1); --fast:.18s var(--ease); --move:.42s var(--ease); --slow:.9s var(--ease);
@@ -39,14 +45,19 @@
   --press:rgba(255,255,255,.07); --weekend:rgba(255,255,255,.028); --alert:#F6A493; --alert-bg:#3C1E19;
   --scrim:rgba(0,0,0,.66); --float:0 12px 32px -12px rgba(0,0,0,.8);
 
-  --pink-dot:#E592AC;   --pink-chip:#472C36;   --pink-paint:#86435B;   --pink-ink:#FBE1E9;
-  --olive-dot:#A9B86A;  --olive-chip:#383E23;  --olive-paint:#606C32;  --olive-ink:#ECF0D6;
-  --blue-dot:#86ADE4;   --blue-chip:#273A52;   --blue-paint:#3B6196;   --blue-ink:#DFEAFA;
-  --yellow-dot:#E6BE48; --yellow-chip:#443918; --yellow-paint:#7E6319; --yellow-ink:#FBEDC0;
-  --teal-dot:#5FC0B4;   --teal-chip:#1E3F3B;   --teal-paint:#2C6F67;   --teal-ink:#D8F3EF;
-  --orange-dot:#EDA06A; --orange-chip:#4A301F; --orange-paint:#8C4E25; --orange-ink:#FDE6D6;
-  --lilac-dot:#B79FE3;  --lilac-chip:#372D4B;  --lilac-paint:#624C8E;  --lilac-ink:#ECE4FA;
-  --brown-dot:#C2A184;  --brown-chip:#3C3128;  --brown-paint:#6D5440;  --brown-ink:#F3E8DE;
+  --mist-mid-paint:#3E5C73; --mist-mid-ink:#E6F0F8; --mist-mid-bar:#ABC1D3; --mist-mid-solid:#ABC1D3;
+  --linen-light-paint:#D6D0C4; --linen-light-ink:#322D25; --linen-light-bar:#3B3529; --linen-light-solid:#D6D0C4;
+  --mist-deep-paint:#1D3548; --mist-deep-ink:#E7F0F7; --mist-deep-bar:#7B96AC; --mist-deep-solid:#ABC1D3;
+  --mist-paint:#7B96AC; --mist-ink:#0C2131; --mist-bar:#1D3548; --mist-solid:#ABC1D3;
+  --linen-paint:#A9A190; --linen-ink:#332D20; --linen-bar:#3B3529; --linen-solid:#D6D0C4;
+  --linen-mid-paint:#625A49; --linen-mid-ink:#F1EEE8; --linen-mid-bar:#D6D0C4; --linen-mid-solid:#D6D0C4;
+  --grey-paint:#96989D; --grey-ink:#25262A; --grey-bar:#212226; --grey-solid:#C6C8CC;
+  --white-paint:#E6E7E9; --white-ink:#2D2E2F; --white-bar:#54575D; --white-solid:#C6C8CC;
+  --black-paint:#212226; --black-ink:#EEEEF0; --black-bar:#96989D; --black-solid:#C6C8CC;
+  --mist-light-paint:#ABC1D3; --mist-light-ink:#20303D; --mist-light-bar:#1D3548; --mist-light-solid:#ABC1D3;
+  --slate-paint:#54575D; --slate-ink:#EDEEF1; --slate-bar:#E6E7E9; --slate-solid:#C6C8CC;
+  --linen-deep-paint:#3B3529; --linen-deep-ink:#F0EEEA; --linen-deep-bar:#A9A190; --linen-deep-solid:#D6D0C4;
+  --on-solid:#15191B;
   color-scheme:dark;
 }
 
@@ -97,14 +108,14 @@ input:focus-visible { outline-offset:0; }
 .chips { display:flex; flex-wrap:wrap; gap:6px; }
 .chip { min-height:40px; padding:0 14px; border-radius:var(--r-item); background:var(--sunk); font-size:14px; font-weight:500; transition:background var(--fast), color var(--fast); }
 .chip.on { background:var(--ink); color:var(--card); }
-.chip.room { background:var(--c-bg); color:var(--c-ink); }
-.chip.room.on { background:var(--c-paint); box-shadow:inset 0 0 0 2px var(--c-ink); font-weight:500; }
+.chip.room { background:var(--c-paint); color:var(--c-ink); box-shadow:inset 0 0 0 1px var(--hair); }
+.chip.room.on { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
 
 /* progress */
 .bar { height:6px; border-radius:99px; background:var(--press); overflow:hidden; }
 .bar i { display:block; height:100%; border-radius:inherit; transform-origin:left; transition:transform var(--slow); }
 .project-bar { display:flex; gap:3px; height:12px; }
-.project-bar span { flex:1 1 0; min-width:4px; border-radius:3px; overflow:hidden; }
+.project-bar span { flex:1 1 0; min-width:4px; border-radius:3px; background:var(--press); overflow:hidden; }
 .project-bar i { display:block; height:100%; transform-origin:left; transition:transform var(--slow); }
 
 /* ----------------------------- sidebar ---------------------------- */
@@ -149,11 +160,12 @@ input:focus-visible { outline-offset:0; }
 .color-trigger { position:relative; width:14px; height:14px; border-radius:4px; transition:transform var(--fast); }
 .color-trigger::after { content:""; position:absolute; inset:-9px; }
 .color-pop-backdrop { position:fixed; inset:0; z-index:20; }
-.color-pop { position:absolute; z-index:21; top:calc(100% + 10px); left:-6px; display:flex; gap:4px; padding:6px; border-radius:8px; background:var(--card);
+.color-pop { position:absolute; z-index:21; top:calc(100% + 10px); left:-6px; display:grid; grid-template-columns:repeat(4,38px); gap:4px; padding:6px; border-radius:8px; background:var(--card);
   box-shadow:0 0 0 1px var(--hair), var(--float); animation:pop .35s var(--ease); transform-origin:top left; cursor:default; }
 @keyframes pop { from { opacity:0; transform:scale(.92) translateY(-6px); } }
-.color-swatch { width:38px; height:52px; border-radius:6px; display:grid; place-items:center; transition:transform var(--fast); }
-:root[data-theme="dark"] .color-swatch { color:#15191B !important; }
+.color-swatch { width:38px; height:38px; border-radius:6px; display:grid; place-items:center; transition:transform var(--fast); }
+/* the palest and darkest paints would vanish on a board without an edge */
+.color-swatch, .color-trigger, .planner-card-dot, .planner-room-dot, .detail-room-dot, .mini-dots i { box-shadow:inset 0 0 0 1px var(--hair-strong); }
 
 /* ---------------------------- dashboard --------------------------- */
 .home { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr); grid-template-rows:auto 1fr; gap:12px; align-items:start; }
@@ -177,12 +189,12 @@ input:focus-visible { outline-offset:0; }
 .plan-mat { margin-left:12px; }
 .plan-room > .bars { flex:1; min-height:20px; }
 @container (min-width:230px) and (min-height:140px) { .plan-pct { position:absolute; top:16px; right:14px; font-size:46px; line-height:.74; } .plan-name { font-size:20px; } .plan-head, .plan-meta { padding-right:110px; } }
-@container (max-width:200px) { .plan-mat { display:none; } .plan-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .plan-pct { position:absolute; top:38px; right:14px; } .plan-meta { padding-right:52px; } }
+@container (max-width:200px) { .plan-mat { display:none; } .plan-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .plan-pct { position:absolute; top:38px; right:14px; } .plan-head:has(.plan-pct) + .plan-meta { padding-right:52px; } }
 
-/* a bar per task: hatched = to do, painted = done, with a line on top */
+/* a bar per task: a quiet lane = to do, filled = done, with a line on top */
 .bars { position:relative; display:flex; gap:3px; }
-.bars i { position:relative; flex:1 1 0; min-width:1px; overflow:hidden; background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--c-ink) 24%, transparent) 0 1px, transparent 1px 5px); }
-.bars i::after { content:""; position:absolute; inset:0; border-top:2px solid var(--c-ink); background:color-mix(in srgb, var(--c-ink) 36%, var(--c-dot)); transform:translateY(calc((1 - var(--v)) * (100% - 2px)));
+.bars i { position:relative; flex:1 1 0; min-width:1px; overflow:hidden; background:color-mix(in srgb, var(--c-ink) 10%, transparent); }
+.bars i::after { content:""; position:absolute; inset:0; border-top:2px solid var(--c-ink); background:var(--c-bar); transform:translateY(calc((1 - var(--v)) * (100% - 2px)));
   transition:transform var(--slow); animation:paint 1.1s var(--d) var(--ease) backwards; }
 @keyframes paint { from { transform:translateY(calc(100% - 2px)); } }
 /* the scanner: passes once on arrival, then follows the mouse */
@@ -246,7 +258,7 @@ input:focus-visible { outline-offset:0; }
 /* checkbox */
 .box { position:relative; flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--card); box-shadow:inset 0 0 0 1.5px var(--hair-strong); color:var(--card); transition:background var(--fast), box-shadow var(--fast), transform var(--fast); }
 .box::after { content:""; position:absolute; inset:-9px; }
-.box.on { background:var(--dot); box-shadow:none; color:#15191B; }
+.box.on { background:var(--c-solid); box-shadow:none; color:var(--on-solid); }
 .box svg { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .32s .06s var(--ease); }
 .box:not(.on) svg { visibility:hidden; }
 .box.on svg { stroke-dashoffset:0; }
@@ -315,16 +327,16 @@ input:focus-visible { outline-offset:0; }
 .cal-day.today .cal-day-num { background:var(--ink); color:var(--card); font-weight:500; opacity:1; }
 .cal-day.over { background:var(--sunk); box-shadow:inset 0 0 0 2px var(--ink); }
 .cal-day-items { display:grid; gap:3px; margin-top:calc(5px + var(--bars-h,0px)); }
-.cal-chip, .cal-bar { display:flex; align-items:center; gap:6px; background:var(--c-bg); color:var(--c-ink); font-size:13px; font-weight:500; text-align:left; border-radius:6px; }
+.cal-chip, .cal-bar { display:flex; align-items:center; gap:6px; background:var(--c-paint); color:var(--c-ink); box-shadow:inset 0 0 0 1px var(--hair); font-size:13px; font-weight:500; text-align:left; border-radius:6px; }
 .cal-chip { width:100%; min-width:0; min-height:26px; padding:3px 8px; touch-action:manipulation; transition:transform var(--fast), background var(--fast); }
 .cal-chip-text, .cal-bar-text { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.cal-chip-room { flex:none; margin-left:auto; padding-left:10px; font-weight:400; opacity:.8; }
+.cal-chip-room { flex:none; margin-left:auto; padding-left:10px; font-weight:400; }
 .cal-chip.done, .cal-bar.done { background:var(--sunk); color:var(--muted); text-decoration:line-through; }
-.cal-chip.overdue, .cal-bar.overdue { box-shadow:inset 3px 0 0 var(--alert); }
+.cal-chip.overdue, .cal-bar.overdue { box-shadow:inset 3px 0 0 var(--alert), inset 5px 0 0 var(--card), inset 0 0 0 1px var(--hair); }
 .cal-chip.dragging { opacity:.35; }
 .cal-chip-pin { width:14px; height:14px; }
 .cal-chip-overlay { width:max-content; max-width:240px; box-shadow:var(--float); }
-.cal-bar { position:absolute; z-index:1; padding:0 9px; background:var(--c-paint); }
+.cal-bar { position:absolute; z-index:1; padding:0 9px; }
 .cal-bar.cont-l { border-top-left-radius:0; border-bottom-left-radius:0; }
 .cal-bar.cont-r { border-top-right-radius:0; border-bottom-right-radius:0; }
 .cal-more { padding:3px 8px; border-radius:8px; font-size:13px; color:var(--muted); font-weight:500; }
@@ -372,8 +384,7 @@ input:focus-visible { outline-offset:0; }
 .add-input, .sub-input, .comment-input { flex:1; width:100%; min-height:48px; padding:0 16px; border-radius:var(--r-item); background:var(--sunk); transition:box-shadow var(--fast); }
 .add-input:focus, .sub-input:focus, .comment-input:focus, .settings-input:focus, .amt-input:focus { outline:none; box-shadow:inset 0 0 0 1.5px var(--ink); }
 .add-amt { flex:0 0 96px; }
-.add-btn, .detail-sub-add-btn, .comment-send { flex:none; display:grid; place-items:center; width:48px; height:48px; border-radius:var(--r-item); transition:transform var(--fast); }
-:root[data-theme="dark"] :is(.add-btn, .detail-sub-add-btn, .comment-send) { color:#15191B !important; }
+.add-btn, .detail-sub-add-btn, .comment-send { flex:none; display:grid; place-items:center; width:48px; height:48px; border-radius:var(--r-item); color:var(--on-solid); transition:transform var(--fast); }
 :is(.add-btn, .detail-sub-add-btn, .comment-send):active { transform:scale(.93); }
 .empty { padding:14px 16px 26px; color:var(--muted); }
 
@@ -539,8 +550,8 @@ button.item-text { cursor:pointer; }
   .chip:not(.on, .room):hover, .btn:not(.solid, .danger):hover { background:var(--press); }
   .btn:is(.solid, .danger):hover { opacity:.86; }
   :is(.planner-card, .task-card:not(.done)):hover { box-shadow:inset 0 0 0 1px var(--hair-strong); }
-  .box:not(.on):hover { box-shadow:inset 0 0 0 2px var(--dot); }
-  .cal-chip:hover { background:var(--c-paint); }
+  .box:not(.on):hover { box-shadow:inset 0 0 0 2px var(--c-solid); }
+  .cal-chip:not(.overdue):hover { box-shadow:inset 0 0 0 1px var(--hair-strong); }
   .cal-more:is(button):hover { background:var(--press); color:var(--ink); }
   .lang-opt:not(.active):hover, .status-opt:not(.active):hover, .detail-pin:not(.on):hover { color:var(--ink); }
   .detail-close:hover { background:var(--press); }

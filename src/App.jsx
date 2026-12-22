@@ -18,15 +18,20 @@ import { CSS } from "@dnd-kit/utilities";
 const BOARD_ID = "main"; // the single shared board everyone reads/writes
 const uid = () => Math.random().toString(36).slice(2, 9);
 
-// One paint colour per room; new rooms cycle through these. The actual values
-// live in index.css (--pink-dot etc.) so each theme can mix its own shade:
-//   dot   = the pure colour (markers, ticks, bars)   chip = unpainted wash
-//   paint = the "painted" surface                    ink  = text on any of them
-const ROOM_COLORS = ["pink", "olive", "blue", "yellow", "teal", "orange", "lilac", "brown"].map((key) => ({
-  key, dot: `var(--${key}-dot)`, chip: `var(--${key}-chip)`, paint: `var(--${key}-paint)`, ink: `var(--${key}-ink)`,
+// One paint colour per room, from two families (mist blue and linen) in four
+// strengths plus white to black, so any number of rooms still reads as one set.
+// A room stores its index in this list: only ever add at the end. The values
+// live in index.css (--mist-paint etc.) so each theme can mix its own shade:
+//   paint = the room's surface            ink   = text on paint
+//   bar   = finished work on paint        solid = ticks, bars and buttons on a board
+const ROOM_COLORS = [
+  "mist-mid", "linen-light", "mist-deep", "mist", "linen", "linen-mid",
+  "grey", "white", "black", "mist-light", "slate", "linen-deep",
+].map((key) => ({
+  key, paint: `var(--${key}-paint)`, ink: `var(--${key}-ink)`, bar: `var(--${key}-bar)`, solid: `var(--${key}-solid)`,
 }));
 const colorAt = (i) => ROOM_COLORS[i % ROOM_COLORS.length];
-// The first colour no room uses yet, so two rooms only share one after all eight are taken.
+// The first colour no room uses yet, so two rooms only share one after all of them are taken.
 const freeColor = (rooms) => {
   const used = new Set(rooms.map((r, i) => (r.ci ?? i) % ROOM_COLORS.length));
   const free = ROOM_COLORS.findIndex((_, i) => !used.has(i));
@@ -95,7 +100,7 @@ const TRANSLATIONS = {
     askName: "What's your name? It shows with your comments.", saveName: "Save and post",
     markDone: "Mark as done", markOpen: "Mark as not done", editHint: "Click to edit", reorder: "Drag to reorder", close: "Close", send: "Post comment",
     changeColor: "Change room colour", skip: "Skip to content", resize: "Resize sidebar",
-    colors: { pink: "Pink", olive: "Olive", blue: "Blue", yellow: "Yellow", teal: "Teal", orange: "Orange", lilac: "Lilac", brown: "Brown" },
+    colors: { "mist-mid": "Mid mist", "linen-light": "Light linen", "mist-deep": "Deep mist", mist: "Mist", linen: "Linen", "linen-mid": "Mid linen", grey: "Grey", white: "White", black: "Black", "mist-light": "Light mist", slate: "Slate", "linen-deep": "Deep linen" },
     ago: { now: "just now", m: "min", h: "h", d: "d" },
   },
   nl: {
@@ -152,7 +157,7 @@ const TRANSLATIONS = {
     askName: "Hoe heet je? Je naam komt bij je reacties te staan.", saveName: "Opslaan en plaatsen",
     markDone: "Markeer als klaar", markOpen: "Markeer als niet klaar", editHint: "Klik om te wijzigen", reorder: "Sleep om te ordenen", close: "Sluiten", send: "Reactie plaatsen",
     changeColor: "Kleur van kamer wijzigen", skip: "Naar de inhoud", resize: "Zijbalk breder of smaller maken",
-    colors: { pink: "Roze", olive: "Olijf", blue: "Blauw", yellow: "Geel", teal: "Groenblauw", orange: "Oranje", lilac: "Lila", brown: "Bruin" },
+    colors: { "mist-mid": "Mist vol", "linen-light": "Linnen licht", "mist-deep": "Mist diep", mist: "Mist", linen: "Linnen", "linen-mid": "Linnen vol", grey: "Grijs", white: "Wit", black: "Zwart", "mist-light": "Mist licht", slate: "Leisteen", "linen-deep": "Linnen diep" },
     ago: { now: "zojuist", m: "min", h: "uur", d: "d" },
   },
 };
@@ -416,7 +421,7 @@ function useScan(count) {
 
 /* ---------------------------- project bar --------------------------- */
 // The whole project as one strip: a segment per room, as wide as its share of
-// the tasks, filled in the room's colour as far as the room is done.
+// the tasks, filled as far as the room is done (dark is always done).
 function ProjectBar({ rooms }) {
   return (
     <div className="project-bar" aria-hidden="true">
@@ -425,8 +430,8 @@ function ProjectBar({ rooms }) {
         if (!total) return null;
         const c = colorAt(r.ci ?? i);
         return (
-          <span key={r.id} style={{ flexGrow: total, background: c.chip }}>
-            <i style={{ background: c.dot, transform: `scaleX(${r.tasks.filter(taskComplete).length / total})` }} />
+          <span key={r.id} style={{ flexGrow: total }}>
+            <i style={{ background: c.solid, transform: `scaleX(${r.tasks.filter(taskComplete).length / total})` }} />
           </span>
         );
       })}
@@ -477,7 +482,7 @@ function Check({ done, color, onClick, small, disabled }) {
     <button
       type="button"
       className={"box" + (done ? " on" : "") + (small ? " sub" : "") + (disabled ? " disabled" : "")}
-      style={{ "--dot": color.dot, "--chip": color.chip, "--tick": color.ink }}
+      style={{ "--c-solid": color.solid }}
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
       aria-pressed={done}
@@ -574,7 +579,7 @@ function TaskCardFooter({ subsDone, subsTotal, commentsTotal, color, tr }) {
             {subsDone}/{subsTotal}
           </span>
           <div className="bar task-card-bar task-foot-bar" aria-hidden="true">
-            <i style={{ transform: `scaleX(${pct / 100})`, background: color.dot }} />
+            <i style={{ transform: `scaleX(${pct / 100})`, background: color.solid }} />
           </div>
         </>
       )}
@@ -755,7 +760,7 @@ function PlannerCardBody({ item, today, tr, check, title }) {
       <div className="planner-card-row">{check}{title}</div>
       <div className="planner-card-sub">
         <span className="planner-card-room">
-          <span className="planner-card-dot" style={{ background: item.color.dot }} />
+          <span className="planner-card-dot" style={{ background: item.color.paint }} />
           {item.roomName}
         </span>
         {item.status === "in_progress" || item.status === "on_hold" ? <StatusPill statusKey={item.status} tr={tr} /> : null}
@@ -811,7 +816,7 @@ function PlannerRoomGroup({ room, items, today, tr, expanded, onToggleExpand, on
   return (
     <div className="planner-room-group">
       <button type="button" className="planner-room-head" aria-expanded={expanded} onClick={onToggleExpand}>
-        <span className="planner-room-dot" style={{ background: room.color.dot }} />
+        <span className="planner-room-dot" style={{ background: room.color.paint }} />
         <span className="planner-room-name">{room.name}</span>
         <span className="planner-room-count">{items.length}</span>
         <Icon.caret className={"planner-room-caret" + (expanded ? " open" : "")} />
@@ -867,7 +872,7 @@ const groupByDay = (items) => {
 // A task that spans several days, once per day.
 const eachDay = (it) =>
   Array.from({ length: dayDiff(it.planDate, lastDay(it)) + 1 }, (_, i) => ({ ...it, planDate: addDays(it.planDate, i) }));
-const chipVars = (color) => ({ "--c-bg": color.chip, "--c-dot": color.dot, "--c-paint": color.paint, "--c-ink": color.ink });
+const chipVars = (color) => ({ "--c-paint": color.paint, "--c-ink": color.ink, "--c-bar": color.bar });
 
 // A one-line task chip in the room colour, Google-Calendar style. Click opens
 // the full task window; drag moves it to another day.
@@ -1092,7 +1097,7 @@ function MiniCalDay({ dayKey, inMonth, today, items }) {
       className={"mini-day" + (inMonth ? "" : " out") + (dayKey === today ? " today" : "") + (isPast ? " past" : "") + (isOver ? " over" : "")}>
       <span className="mini-day-num">{dayNum(dayKey)}</span>
       <span className="mini-dots">
-        {items.slice(0, 3).map((x) => <i key={x.id} style={{ background: x.color.dot }} />)}
+        {items.slice(0, 3).map((x) => <i key={x.id} style={{ background: x.color.paint }} />)}
       </span>
     </div>
   );
@@ -1270,7 +1275,7 @@ function ColorSwatches({ ci, onPick }) {
       key={col.key}
       type="button"
       className="color-swatch"
-      style={{ background: col.dot, color: col.ink }}
+      style={{ background: col.paint, color: col.ink }}
       onClick={() => onPick(i)}
       aria-label={tr.colors[col.key]}
       aria-pressed={col === current}
@@ -1288,7 +1293,7 @@ function ColorPicker({ ci, onPick }) {
       <button
         type="button"
         className="color-trigger"
-        style={{ background: colorAt(ci ?? 0).dot }}
+        style={{ background: colorAt(ci ?? 0).paint }}
         onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}
         aria-label={tr.changeColor}
         aria-expanded={open}
@@ -1348,7 +1353,7 @@ function ListColumn({
             placeholder={tr.amount}
           />
         )}
-        <button className="add-btn" style={{ background: color.dot, color: color.ink }} onClick={submit} aria-label={tr.add}>
+        <button className="add-btn" style={{ background: color.solid }} onClick={submit} aria-label={tr.add}>
           <Icon.plus />
         </button>
       </div>
@@ -2054,7 +2059,7 @@ function TaskDetailModal({
         <div className="detail-head">
           <div className="detail-heading">
             <button type="button" className="detail-room" onClick={onOpenRoom}>
-              <span className="detail-room-dot" style={{ background: color.dot }} />
+              <span className="detail-room-dot" style={{ background: color.paint }} />
               {room.name}
             </button>
             <EditableText className="detail-title" value={task.text} onSave={(t) => onRename(task.id, t)} />
@@ -2137,7 +2142,7 @@ function TaskDetailModal({
                 <span className="detail-progress-num">{subsDone}/{subs.length}</span>
               </div>
               <div className="bar detail-progress-bar">
-                <i style={{ transform: `scaleX(${subsDone / subs.length})`, background: color.dot }} />
+                <i style={{ transform: `scaleX(${subsDone / subs.length})`, background: color.solid }} />
               </div>
             </div>
           )}
@@ -2167,7 +2172,7 @@ function TaskDetailModal({
                 onKeyDown={(e) => e.key === "Enter" && submitSub()}
                 placeholder={tr.addSubtaskPh}
               />
-              <button className="detail-sub-add-btn" style={{ background: color.dot, color: color.ink }} onClick={submitSub} aria-label={tr.add}>
+              <button className="detail-sub-add-btn" style={{ background: color.solid }} onClick={submitSub} aria-label={tr.add}>
                 <Icon.plus />
               </button>
             </div>
@@ -2181,7 +2186,7 @@ function TaskDetailModal({
               <div className="comment-list">
                 {comments.map((c) => (
                   <div className="comment" key={c.id}>
-                    <span className="comment-avatar" style={{ background: color.chip, color: color.ink }}>
+                    <span className="comment-avatar" style={{ background: color.paint, color: color.ink }}>
                       {(c.author || "?").trim().slice(0, 1).toUpperCase()}
                     </span>
                     <div className="comment-body">
@@ -2212,7 +2217,7 @@ function TaskDetailModal({
                 onKeyDown={(e) => e.key === "Enter" && submitComment()}
                 placeholder={tr.addCommentPh}
               />
-              <button className="comment-send" style={{ background: color.dot, color: color.ink }} onClick={submitComment} aria-label={tr.send}>
+              <button className="comment-send" style={{ background: color.solid }} onClick={submitComment} aria-label={tr.send}>
                 <Icon.send />
               </button>
             </div>
