@@ -60,6 +60,7 @@ const TRANSLATIONS = {
     planner: "Planner", plannerSub: "Drag your open tasks into when you want to do them. Dates move along by themselves.",
     bucketUnscheduled: "Unscheduled", bucketToday: "Today", bucketTomorrow: "Tomorrow", bucketLater: "Later",
     overdue: "Overdue", plannedFor: "Planned for", clearDate: "Clear", fixedAppt: "Fixed appointment", toLabel: "to", locale: "en-GB",
+    loadFailedTitle: "Couldn't load your board", loadFailedBody: "Your rooms are safe, but they can't be reached right now. Check your connection and try again.", retry: "Try again",
     plannerEmptyPool: "All open tasks land here until you plan them.",
     plannerEmptyBucket: "Drag tasks here",
     statusTodo: "To do", statusInProgress: "In progress", statusOnHold: "On hold", statusDone: "Done",
@@ -101,6 +102,7 @@ const TRANSLATIONS = {
     planner: "Planning", plannerSub: "Sleep je openstaande taken naar wanneer je ze wilt doen. Datums schuiven vanzelf mee.",
     bucketUnscheduled: "Nog niet gepland", bucketToday: "Vandaag", bucketTomorrow: "Morgen", bucketLater: "Later",
     overdue: "Te laat", plannedFor: "Gepland op", clearDate: "Wissen", fixedAppt: "Vaste afspraak", toLabel: "tot", locale: "nl-NL",
+    loadFailedTitle: "Het bord kon niet worden geladen", loadFailedBody: "Je kamers zijn veilig, maar zijn nu niet bereikbaar. Controleer je verbinding en probeer het opnieuw.", retry: "Opnieuw proberen",
     plannerEmptyPool: "Alle openstaande taken komen hier terecht totdat je ze inplant.",
     plannerEmptyBucket: "Sleep taken hierheen",
     statusTodo: "Te doen", statusInProgress: "Bezig", statusOnHold: "Gepauzeerd", statusDone: "Klaar",
@@ -1750,7 +1752,8 @@ function TaskDetailModal({
 /* ------------------------------ app -------------------------------- */
 export default function App() {
   const [rooms, setRooms] = useState([]);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false); // true only once the real board is in state; nothing is saved before that
+  const [loadFailed, setLoadFailed] = useState(false);
   const [status, setStatus] = useState("connecting"); // connecting | live | offline
   const [activeId, setActiveId] = useState(null);
   const [view, setView] = useState("home"); // "home" | "room" | "settings"
@@ -1876,39 +1879,53 @@ export default function App() {
 
   const roomsRef = useRef([]);        // always-current rooms, for the realtime handler
   const applyingRemote = useRef(false); // true while applying a change that came FROM the server
+  const boardReady = useRef(false);   // same as `loaded`, but readable from async code
   const saveTimer = useRef(null);
 
   useEffect(() => { roomsRef.current = rooms; }, [rooms]);
+
+  // Put a board that came FROM the server in state. Only this unlocks saving.
+  const showBoard = (data) => {
+    boardReady.current = true;
+    applyingRemote.current = true;
+    setRooms(data);
+    setActiveId((prev) =>
+      data.some((r) => r.id === prev) ? prev : (data[0] ? data[0].id : null)
+    );
+    setLoaded(true);
+    setLoadFailed(false);
+    setStatus("live");
+  };
+
+  const load = async () => {
+    setLoadFailed(false);
+    setStatus("connecting");
+    try {
+      let data = await loadBoard();
+      if (boardReady.current) return; // a live update already delivered a newer board
+      if (!data) {
+        data = seed();          // first ever run (no row yet) — plant the starter board
+        await saveBoard(data);
+      } else {
+        // convert old label-based plans ("tomorrow") to real dates, once
+        const migrated = migratePlans(data, todayKey());
+        if (migrated !== data) { data = migrated; await saveBoard(data); }
+      }
+      if (!boardReady.current) showBoard(data);
+    } catch (e) {
+      console.error("Could not load board:", e);
+      if (boardReady.current) return;
+      setLoadFailed(true);      // show a retry; never fall back to editable demo data
+      setStatus("offline");
+    }
+  };
 
   // Initial load + live subscription to changes from the other person.
   useEffect(() => {
     if (!isConfigured) return;
     let channel;
     (async () => {
-      try {
-        let data = await loadBoard();
-        if (!data || !data.length) {
-          data = seed();          // first ever run — plant the starter board
-          await saveBoard(data);
-        } else {
-          // convert old label-based plans ("tomorrow") to real dates, once
-          const migrated = migratePlans(data, todayKey());
-          if (migrated !== data) { data = migrated; await saveBoard(data); }
-        }
-        applyingRemote.current = true;
-        setRooms(data);
-        setActiveId(data[0] ? data[0].id : null);
-        setStatus("live");
-      } catch (e) {
-        console.error("Could not load board:", e);
-        const data = seed();      // still usable in-memory if the DB is unreachable
-        applyingRemote.current = true;
-        setRooms(data);
-        setActiveId(data[0] ? data[0].id : null);
-        setStatus("offline");
-      } finally {
-        setLoaded(true);
-      }
+      await load();
 
       channel = supabase
         .channel("board-sync")
@@ -1921,12 +1938,8 @@ export default function App() {
             // a device still running the old version may write label-based plans
             const incoming = migratePlans(raw, todayKey());
             // ignore the echo of our own save
-            if (JSON.stringify(incoming) === JSON.stringify(roomsRef.current)) return;
-            applyingRemote.current = true;
-            setRooms(incoming);
-            setActiveId((prev) =>
-              incoming.some((r) => r.id === prev) ? prev : (incoming[0] ? incoming[0].id : null)
-            );
+            if (boardReady.current && JSON.stringify(incoming) === JSON.stringify(roomsRef.current)) return;
+            showBoard(incoming); // the full board, so this also recovers from a failed load
           }
         )
         .subscribe();
@@ -2247,7 +2260,7 @@ export default function App() {
           <Icon.caret className="rooms-toggle-caret" />
         </button>
 
-        {roomsOpen && (
+        {loaded && roomsOpen && (
           <>
             <DragList items={rooms} onReorder={reorderRooms}>
               {rooms.map((r, i) => (
@@ -2322,7 +2335,15 @@ export default function App() {
       />
 
       {/* ---------------- main ---------------- */}
-      {!loaded ? (
+      {loadFailed ? (
+        <main className="main">
+          <div className="blank" role="alert">
+            <h2>{tr.loadFailedTitle}</h2>
+            <p>{tr.loadFailedBody}</p>
+            <button onClick={load}>{tr.retry}</button>
+          </div>
+        </main>
+      ) : !loaded ? (
         <main className="main loading"><div className="spinner" /></main>
       ) : view === "settings" ? (
         <Settings
